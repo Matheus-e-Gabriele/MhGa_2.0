@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de Calorias</title>
+    <link rel="stylesheet" href="Function-MhGa/styles.css">
+</head>
+<body>
+    <div class="container">
+        <button class="btn-cardapio-top" id="btnCardapioTop" title="Ir para o cardápio">📋</button>
+
+        <!-- Botão Temas no topo direito (fixo) -->
+        <button class="btn-temas" id="btnTemas">🎨 Temas</button>
+
+        <!-- Título Principal -->
+        <div class="main-content">
+            <h1 class="titulo">Cálculo de Calorias</h1>
+
+            <!-- Formulário -->
+            <form class="form-container" id="formCalculo">
+                <!-- Campo de Alimento com Autocomplete -->
+                <div class="form-group">
+                    <label for="alimento">Alimento:</label>
+                    <div class="search-container">
+                        <input 
+                            type="text" 
+                            id="alimento" 
+                            class="input-alimento" 
+                            placeholder="Digite o nome do alimento..."
+                            autocomplete="off"
+                        >
+                        <ul class="autocomplete-lista" id="autocompleteLista"></ul>
+                    </div>
+                </div>
+
+                <!-- Campo de Quantidade -->
+                <div class="form-group">
+                    <label for="quantidade">Quantidade (g):</label>
+                    <input 
+                        type="number" 
+                        id="quantidade" 
+                        class="input-quantidade" 
+                        placeholder="Ex: 180"
+                        min="0"
+                        step="0.1"
+                    >
+                </div>
+
+                <!-- Botão Calcular -->
+                <button type="button" class="btn-calcular" id="btnCalcular">Calcular</button>
+            </form>
+
+            <!-- Resultado -->
+            <div class="resultado-container" id="resultadoContainer" style="display: none;">
+                <div class="resultado">
+                    <h2>Resultado da Análise Nutricional</h2>
+                    
+                    <div class="resultado-grid">
+                        <div class="card-nutriente">
+                            <h3>Carboidratos</h3>
+                            <p class="valor" id="resultCarboidratos">0g</p>
+                        </div>
+                        
+                        <div class="card-nutriente">
+                            <h3>Proteína</h3>
+                            <p class="valor" id="resultProteina">0g</p>
+                        </div>
+                        
+                        <div class="card-nutriente">
+                            <h3>Lipídios</h3>
+                            <p class="valor" id="resultLipidios">0g</p>
+                        </div>
+
+                        <div class="card-nutriente">
+                            <h3>FUP</h3>
+                            <p class="valor" id="resultFUP">0.00</p>
+                        </div>
+
+                        <div class="card-nutriente">
+                            <h3>Proteína Líquida</h3>
+                            <p class="valor" id="resultProteinaLiquida">0g</p>
+                        </div>
+                        
+                        <div class="card-nutriente vet">
+                            <h3>VET Total</h3>
+                            <p class="valor" id="resultVET">0 kcal</p>
+                        </div>
+                    </div>
+
+                    <div class="resultado-acoes">
+                        <button type="button" class="btn-limpar" id="btnLimpar">Limpar</button>
+                        <button type="button" class="btn-adicionar" id="btnAdicionarCardapio" style="display: none;">Adicionar ao Cardápio</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="secao-cardapio" id="secaoCardapio">
+                <h2>Cardápio</h2>
+                <div class="tabela-wrapper">
+                    <table class="tabela-cardapio">
+                        <thead>
+                            <tr>
+                                <th>Ingrediente</th>
+                                <th>Percapita</th>
+                                <th>Calorias</th>
+                                <th>Proteína Bruta</th>
+                                <th>FUP</th>
+                                <th>Proteína Líquida</th>
+                                <th>Lipídios</th>
+                                <th>Carboidratos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cardapioBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cardapio-acoes">
+                    <button type="button" class="btn-porcentagem-cardapio" id="btnPorcentagemCardapio">Porcentagem de Cardápio</button>
+                </div>
+
+                <div class="cardapio-resumo" id="cardapioResumo" style="display: none;">
+                    <h3>Porcentagem do Cardápio</h3>
+                    <div class="cardapio-resumo-grid">
+                        <div class="cardapio-resumo-item">
+                            <span>Carboidratos</span>
+                            <strong><span id="resumoCarboidratos">0%</span> <small id="resumoCarboidratosKcal">(0 kcal)</small></strong>
+                        </div>
+                        <div class="cardapio-resumo-item">
+                            <span>Proteínas</span>
+                            <strong><span id="resumoProteinas">0%</span> <small id="resumoProteinasKcal">(0 kcal)</small></strong>
+                        </div>
+                        <div class="cardapio-resumo-item">
+                            <span>Lipídios</span>
+                            <strong><span id="resumoLipidios">0%</span> <small id="resumoLipidiosKcal">(0 kcal)</small></strong>
+                        </div>
+                        <div class="cardapio-resumo-item total">
+                            <span>Total energético</span>
+                            <strong id="resumoTotalEnergetico">0 kcal</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Rodapé com Autores -->
+        <footer class="footer">
+            <button class="btn-autores" id="btnAutores">👥</button>
+            <div class="autores-info" id="autoresInfo" style="display: none;">
+                <p>
+                    <strong>Matheus Henrique</strong> Mec 25-27<br>
+                    <span class="tag">Programador</span>
+                </p>
+                <p>
+                    <strong>Gabriele Aquati</strong> Nutri 26-28<br>
+                    <span class="tag">Idealizadora</span>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="Function-MhGa/data.js"></script>
+    <script src="Function-MhGa/script.js"></script>
+</body>
+</html>
